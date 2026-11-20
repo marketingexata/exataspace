@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exata space</title>
+<meta name="theme-color" content="#1a1613">
+<meta name="description" content="Exata Space — pusat akses tools dan menu tim Exata.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Exata Space">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#14161a; --muted:#6b7280; --line:#e8eaee;
+  --orange:#ff5a1f; --orange2:#ff8a1f; --dark1:#1a1613; --dark2:#2b1d16;
+  --r:20px; --shadow:0 8px 30px rgba(20,22,26,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid rgba(255,90,31,.45);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo img{height:40px;display:block}
+.logo .fb{display:none;font-weight:800;letter-spacing:.2em}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff3ec;color:#c2410c;font-size:13px;font-weight:600;border:1px solid #ffd9c7}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.5)}70%{box-shadow:0 0 0 8px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+
+main{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;gap:20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px;color:#fff;background:linear-gradient(135deg,var(--dark1),var(--dark2));display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hero::before{width:320px;height:320px;right:-80px;top:-100px;background:rgba(255,90,31,.45);animation:float 9s ease-in-out infinite}
+.hero::after{width:240px;height:240px;left:30%;bottom:-140px;background:rgba(255,138,31,.25);animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(-30px,24px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#ff8a5c;background:rgba(255,90,31,.14);border:1px solid rgba(255,90,31,.4)}
+.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;font-weight:800;margin:16px 0 10px;letter-spacing:-.02em}
+.hero p{color:#cfc6bf;font-size:14px;line-height:1.6;max-width:46ch}
+.hero-side{position:relative;z-index:1;display:grid;gap:12px}
+.time{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.time small{color:#b8aca3;font-size:12px}
+.time b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.time span{font-size:13px;color:#ffb089}
+.hero>div{position:relative;z-index:1}
+.search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;transition:.25s}
+.search:focus-within{border-color:var(--orange);background:rgba(255,255,255,.12)}
+.search svg{width:18px;height:18px;stroke:#ffb089;flex:none}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:14px;padding:14px 0}
+.search input::placeholder{color:#a79b92}
+
+/* sections */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
+.sec:nth-of-type(3){animation-delay:.25s}.sec:nth-of-type(4){animation-delay:.35s}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.sec-h h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec-h small{color:var(--muted);font-size:13px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;text-align:left;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--orange),var(--orange2));opacity:0;transition:opacity .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(255,90,31,.28);border-color:transparent}
+.tile:hover::before{opacity:1}
+.tile:active{transform:translateY(-1px) scale(.985)}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff3ec;transition:.3s}
+.ico svg{width:24px;height:24px;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.3s}
+.tile:hover .ico{background:rgba(255,255,255,.22);transform:rotate(-8deg) scale(1.08)}
+.tile:hover .ico svg{stroke:#fff}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:15px;font-weight:700;transition:color .3s}
+.tx span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;transition:color .3s}
+.tile:hover .tx b,.tile:hover .tx span{color:#fff}
+.arr{width:18px;height:18px;stroke:#c3c7ce;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.3s}
+.tile:hover .arr{stroke:#fff;transform:translateX(4px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px;font-size:14px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:14px;color:#fff;font-weight:700;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 8px 20px rgba(255,90,31,.3);transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,90,31,.4)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px}
+
+/* popup */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(14,12,10,.6);backdrop-filter:blur(4px);display:none;opacity:0;transition:opacity .25s}
+.ov.show{display:block}.ov.in{opacity:1}
+.win{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);min-width:320px;min-height:260px;transform:translateY(24px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.ov.in .win{transform:none;opacity:1}
+.win.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tb{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:linear-gradient(90deg,var(--dark1),var(--dark2));color:#fff;cursor:grab;user-select:none;touch-action:none}
+.tb:active{cursor:grabbing}
+.tb .t{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .t i{font-style:normal;font-weight:500;color:#b8aca3;font-size:12px;margin-left:8px}
+.ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:.2s;flex:none}
+.ib:hover{background:rgba(255,255,255,.22)}
+.ib.x:hover{background:#e5372b}
+.ib svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.body{position:relative;flex:1;background:#f1f2f4}
+.body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.dragging iframe{pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#fff;transition:opacity .4s;z-index:1;text-align:center;color:var(--muted);font-size:13px}
+.load.off{opacity:0;pointer-events:none}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid #ffe0d2;border-top-color:var(--orange);animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rz{position:absolute;right:0;bottom:0;width:26px;height:26px;cursor:nwse-resize;z-index:3;touch-action:none;background:linear-gradient(135deg,transparent 55%,var(--orange) 55%,var(--orange) 62%,transparent 62%,transparent 72%,var(--orange) 72%,var(--orange) 79%,transparent 79%)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+.win.max .rz{display:none}
+
+/* confirm */
+.cf{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(14,12,10,.55);padding:20px}
+.cf.show{display:grid}
+.cfb{background:#fff;border-radius:20px;padding:26px;max-width:380px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.cfb .wi{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#fff3ec;display:grid;place-items:center}
+.cfb .wi svg{width:28px;height:28px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cfb h3{font-size:18px;margin-bottom:6px}
+.cfb p{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:20px}
+.cfb .row{display:flex;gap:10px}
+.cfb .row button{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s}
+.b1{background:#f1f2f4}.b1:hover{background:#e6e8eb}
+.b2{background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff}.b2:hover{filter:brightness(1.07)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding:24px}
+  .chip span.l{display:none}
+  .win{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+  .rz,#bMax{display:none}
+  .tb{cursor:default}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* tombol install (muncul otomatis bila browser mendukung) */
+.inst{display:none;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 6px 16px rgba(255,90,31,.3);transition:.2s}
+.inst.show{display:inline-flex}.inst:hover{transform:translateY(-1px)}
+.ios-tip{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:150;background:#1a1613;color:#fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.ios-tip.show{display:block}.ios-tip button{float:right;margin:-4px -4px 0 8px;font-size:18px;color:#b8aca3}
+@media(display-mode:standalone){header{padding-top:env(safe-area-inset-top)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#" aria-label="Exata Indonesia">
+      <img src="https://marketingexata.github.io/statement/EXATA.png" alt="Exata Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="fb">EXATA</span>
+    </a>
+    <button class="inst" id="inst" type="button">⬇ Install aplikasi</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge">✦ Pusat Link</span>
+      <h1 id="greet">Selamat datang di Exata Space</h1>
+      <p>Semua alat kerja tim Exata dalam satu tempat.</p>
+    </div>
+    <div class="hero-side">
+      <div class="time"><small id="date">—</small><b id="clock">00:00</b></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cari menu…" autocomplete="off" aria-label="Cari menu">
+      </label>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Konten &amp; Kaizen</h2></div>
+    <div class="grid">
+      <button class="tile" data-title="Konten" data-url="https://marketingexata.github.io/konten/">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+        <span class="tx"><b>Konten</b><span>Upload & nilai konten</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="Kaizen" data-url="https://marketingexata.github.io/kaizen/kaizen.html">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+        <span class="tx"><b>Kaizen</b><span>Input kaizen & temukan solusi</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Tools Exata</h2></div>
+    <div class="grid">
+      <button class="tile" data-title="Olah Data" data-url="https://marketingexata.github.io/olahdata/">
+        <span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <span class="tx"><b>Olah Data</b><span>Olah data leads dan LPK MOU</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="E-Statement" data-url="https://marketingexata.github.io/statement/">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span>
+        <span class="tx"><b>E-Statement</b><span>Buat statement bank digital</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="Pengesahan" data-url="https://marketingexata.github.io/pengesahan/">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+        <span class="tx"><b>Pengesahan</b><span>Validasi nama paspor</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="Stempel" data-url="https://marketingexata.github.io/stempel/">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11V7a3 3 0 1 1 6 0v4"/><path d="M5 15h14v3H5zM7 11h10l2 4H5z"/><path d="M5 21h14"/></svg></span>
+        <span class="tx"><b>Stempel</b><span>Kloning stempel ke paspor</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Olah Leads</h2></div>
+    <div class="grid">
+      <button class="tile" data-title="Olah Leads" data-url="https://marketingexata.github.io/leadspic/">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M17 5v6M14 8h6" /></svg></span>
+        <span class="tx"><b>Olah Leads</b><span>Kelola leads masing masing PIC</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">Tidak ada menu yang cocok. Coba kata kunci lain.</div>
+  <footer>© Exata Indonesia · Exata Space</footer>
+</main>
+
+<!-- popup -->
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="win" id="win" role="dialog" aria-modal="true" aria-label="Jendela menu">
+    <div class="tb" id="tb">
+      <div class="t"><span id="wt">Menu</span><i id="wu"></i></div>
+      <button class="ib" id="bNew" title="Buka di tab baru" aria-label="Buka di tab baru"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+      <button class="ib" id="bMax" title="Perbesar / kecilkan" aria-label="Perbesar atau kecilkan"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+      <button class="ib x" id="bX" title="Tutup" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="body">
+      <div class="load" id="load"><div><div class="spin"></div>Memuat halaman…<br><small>Jika tidak tampil, klik ikon “buka di tab baru”.</small></div></div>
+      <iframe id="fr" title="Konten menu" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+    </div>
+    <div class="rz" id="rz" title="Tarik untuk mengubah ukuran"></div>
+  </div>
+</div>
+
+<!-- konfirmasi tutup -->
+<div class="cf" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft">
+  <div class="cfb">
+    <div class="wi"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+    <h3 id="cft">Tutup halaman ini?</h3>
+    
+    <div class="row"><button class="b1" id="cfNo">Tetap di sini</button><button class="b2" id="cfYes">Ya, tutup</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ov=$('ov'),win=$('win'),fr=$('fr'),load=$('load'),cf=$('cf'),cur='';
+
+  /* sapaan, jam, tanggal */
+  function tick(){
+    var d=new Date(),h=d.getHours();
+    $('clock').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    $('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var g=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
+    $('greet').textContent=g+', selamat datang di Exata Space';
+  }
+  tick();setInterval(tick,15000);
+
+  /* pencarian menu */
+  var tiles=[].slice.call(document.querySelectorAll('.tile')),secs=[].slice.call(document.querySelectorAll('.sec'));
+  $('q').addEventListener('input',function(){
+    var v=this.value.trim().toLowerCase(),n=0;
+    tiles.forEach(function(t){var ok=!v||t.textContent.toLowerCase().indexOf(v)>-1;t.style.display=ok?'':'none';if(ok)n++});
+    secs.forEach(function(s){var any=[].some.call(s.querySelectorAll('.tile'),function(t){return t.style.display!=='none'});s.style.display=any?'':'none'});
+    $('empty').style.display=n?'none':'block';
+    $('count').textContent=n+' menu tersedia';
+  });
+
+  /* ripple + buka popup */
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(e){
+      var r=t.getBoundingClientRect(),s=document.createElement('span'),sz=Math.max(r.width,r.height);
+      s.className='ripple';s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-r.left-sz/2)+'px;top:'+(e.clientY-r.top-sz/2)+'px';
+      t.appendChild(s);setTimeout(function(){s.remove()},600);
+      openWin(t.dataset.title,t.dataset.url);
+    });
+  });
+
+  function place(){
+    var W=innerWidth,H=innerHeight,w=Math.min(W-40,Math.max(480,W*.78)),h=Math.min(H-40,Math.max(420,H*.82));
+    win.classList.remove('max');
+    win.style.width=w+'px';win.style.height=h+'px';win.style.left=(W-w)/2+'px';win.style.top=(H-h)/2+'px';
+  }
+  function openWin(title,url){
+    cur=url;$('wt').textContent=title;$('wu').textContent=url.replace(/^https?:\/\//,'');
+    load.classList.remove('off');fr.src=url;place();
+    ov.classList.add('show');ov.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in')})});
+    setTimeout(function(){$('bX').focus()},50);
+  }
+  fr.addEventListener('load',function(){if(fr.src&&fr.src!=='about:blank')load.classList.add('off')});
+  function closeWin(){
+    ov.classList.remove('in');
+    setTimeout(function(){ov.classList.remove('show');fr.src='about:blank';document.body.classList.remove('lock');ov.setAttribute('aria-hidden','true')},250);
+  }
+
+  /* hanya tombol X yang menutup, dengan konfirmasi */
+  $('bX').addEventListener('click',function(){cf.classList.add('show');$('cfNo').focus()});
+  $('cfNo').addEventListener('click',function(){cf.classList.remove('show')});
+  $('cfYes').addEventListener('click',function(){cf.classList.remove('show');closeWin()});
+  ov.addEventListener('mousedown',function(e){ // klik di luar jendela tidak menutup, hanya memberi isyarat
+    if(e.target===ov){win.classList.remove('shake');void win.offsetWidth;win.classList.add('shake')}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&ov.classList.contains('show')){e.preventDefault();win.classList.remove('shake');void win.offsetWidth;win.classList.add('shake')}
+  });
+  $('bNew').addEventListener('click',function(){window.open(cur,'_blank','noopener')});
+  $('bMax').addEventListener('click',function(){win.classList.toggle('max')});
+  $('tb').addEventListener('dblclick',function(e){if(!e.target.closest('.ib'))win.classList.toggle('max')});
+
+  /* geser & ubah ukuran popup */
+  function drag(handle,fn){
+    handle.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.ib')||win.classList.contains('max')||innerWidth<=760)return;
+      e.preventDefault();handle.setPointerCapture(e.pointerId);
+      var sx=e.clientX,sy=e.clientY,o={l:win.offsetLeft,t:win.offsetTop,w:win.offsetWidth,h:win.offsetHeight};
+      ov.classList.add('dragging');
+      function mv(ev){fn(o,ev.clientX-sx,ev.clientY-sy)}
+      function up(){ov.classList.remove('dragging');handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',up)}
+      handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',up);
+    });
+  }
+  drag($('tb'),function(o,dx,dy){
+    win.style.left=Math.min(innerWidth-120,Math.max(-o.w+120,o.l+dx))+'px';
+    win.style.top=Math.min(innerHeight-50,Math.max(0,o.t+dy))+'px';
+  });
+  drag($('rz'),function(o,dx,dy){
+    win.style.width=Math.max(320,o.w+dx)+'px';
+    win.style.height=Math.max(260,o.h+dy)+'px';
+  });
+  addEventListener('resize',function(){if(ov.classList.contains('show')&&innerWidth>760&&!win.classList.contains('max')){
+    win.style.left=Math.max(0,Math.min(win.offsetLeft,innerWidth-120))+'px';win.style.top=Math.max(0,Math.min(win.offsetTop,innerHeight-50))+'px'}});
+})();
+</script>
+<div class="ios-tip" id="iosTip"><button id="iosX" aria-label="Tutup">×</button>Untuk memasang di iPhone/iPad: ketuk ikon <b>Bagikan</b>, lalu pilih <b>Tambah ke Layar Utama</b>.</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+  var dp=null,b=document.getElementById('inst');
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)b.classList.add('show')});
+  b.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.classList.remove('show')})});
+  addEventListener('appinstalled',function(){b.classList.remove('show')});
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone;
+  if(ios&&!sessionStorage.getItem('iosTip')){
+    setTimeout(function(){document.getElementById('iosTip').classList.add('show')},2500);
+    document.getElementById('iosX').onclick=function(){document.getElementById('iosTip').classList.remove('show');try{sessionStorage.setItem('iosTip','1')}catch(e){}};
+  }
+})();
+</script>
+</body>
+</html>
