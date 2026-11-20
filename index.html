@@ -32,11 +32,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{color:inherit;text-decoration:none}
 .logo img{height:40px;display:block}
 .logo .fb{display:none;font-weight:800;letter-spacing:.2em}
 .chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff3ec;color:#c2410c;font-size:13px;font-weight:600;border:1px solid #ffd9c7}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.5)}70%{box-shadow:0 0 0 8px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
 
 main{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;gap:20px}
 
@@ -55,7 +54,37 @@ main{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;gap:20px}
 .time small{color:#b8aca3;font-size:12px}
 .time b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .time span{font-size:13px;color:#ffb089}
+.clk{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.time .clk b{display:inline-block;line-height:1.1}
+.time .clk b span{font-size:inherit;color:inherit}
+.cl{font-style:normal;margin:0 1px;color:#ff8a5c;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.time .ss{font-size:16px;font-weight:700;color:#ff8a5c;font-variant-numeric:tabular-nums;line-height:1;padding:3px 8px;border-radius:8px;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.3);display:inline-block;min-width:34px;text-align:center}
+.time .ss.pop{animation:tickpop .35s ease-out}
+@keyframes tickpop{from{transform:translateY(-3px);opacity:.4}to{transform:none;opacity:1}}
+.tbar{height:3px;border-radius:3px;margin-top:12px;background:rgba(255,255,255,.1);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width 1s linear}
 .hero>div{position:relative;z-index:1}
+/* animasi latar hero: orbit + bintang + kilau (looping, halus) */
+.hero>.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}
+.fx .sys{position:absolute;left:24%;top:50%;width:0;height:0;transform:rotate(-16deg) scaleY(.42)}
+.fx .orb{position:absolute;border-radius:50%;border:1px solid rgba(255,138,31,.2);animation:spin linear infinite;
+  background:radial-gradient(circle,transparent 62%,rgba(255,90,31,.05) 100%)}
+.fx .orb::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:18px;margin-left:-4px;border-radius:50%;
+  background:#ffb089;box-shadow:0 0 14px 4px rgba(255,138,31,.65)}
+.fx .o1{width:300px;height:300px;margin:-150px 0 0 -150px;animation-duration:26s}
+.fx .o2{width:520px;height:520px;margin:-260px 0 0 -260px;animation-duration:42s;animation-direction:reverse;border-color:rgba(255,138,31,.14)}
+.fx .o3{width:760px;height:760px;margin:-380px 0 0 -380px;animation-duration:64s;border-color:rgba(255,138,31,.09)}
+.fx .o2::after{background:#ffd2b8;box-shadow:0 0 12px 3px rgba(255,200,160,.5);width:6px;height:14px;margin-left:-3px}
+.fx .o3::after{opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd9c2;opacity:0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1.25)}}
+.fx .sheen{position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:sheen 9s ease-in-out infinite 1.5s}
+@keyframes sheen{0%{left:-40%}55%,100%{left:130%}}
+@media(max-width:760px){.fx .sys{left:30%}.fx .o3{display:none}}
+
 .search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;transition:.25s}
 .search:focus-within{border-color:var(--orange);background:rgba(255,255,255,.12)}
 .search svg{width:18px;height:18px;stroke:#ffb089;flex:none}
@@ -64,7 +93,7 @@ main{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;gap:20px}
 
 /* sections */
 .sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
-.sec:nth-of-type(3){animation-delay:.25s}.sec:nth-of-type(4){animation-delay:.35s}
+.sec:nth-of-type(3){animation-delay:.25s}.sec:nth-of-type(4){animation-delay:.35s}.sec:nth-of-type(5){animation-delay:.45s}
 .sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
 .sec-h h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .sec-h small{color:var(--muted);font-size:13px;font-weight:500}
@@ -141,8 +170,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* tombol install (muncul otomatis bila browser mendukung) */
-.inst{display:none;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 6px 16px rgba(255,90,31,.3);transition:.2s}
-.inst.show{display:inline-flex}.inst:hover{transform:translateY(-1px)}
+.inst{display:none;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--orange),var(--orange2));box-shadow:0 6px 16px rgba(255,90,31,.3)}
+.inst.show{display:inline-flex}
 .ios-tip{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:150;background:#1a1613;color:#fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .ios-tip.show{display:block}.ios-tip button{float:right;margin:-4px -4px 0 8px;font-size:18px;color:#b8aca3}
 @media(display-mode:standalone){header{padding-top:env(safe-area-inset-top)}}
@@ -162,13 +191,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
 
 <main>
   <section class="hero">
+    <div class="fx" aria-hidden="true"><div class="sys"><i class="orb o3"></i><i class="orb o2"></i><i class="orb o1"></i></div><i class="sheen"></i></div>
     <div>
       <span class="badge">✦ Pusat Link</span>
       <h1 id="greet">Selamat datang di Exata Space</h1>
       <p>Semua alat kerja tim Exata dalam satu tempat.</p>
     </div>
     <div class="hero-side">
-      <div class="time"><small id="date">—</small><b id="clock">00:00</b></div>
+      <div class="time"><small id="date">—</small><div class="clk" aria-label="Jam"><b><span id="hh">00</span><i class="cl">:</i><span id="mm">00</span></b><span class="ss" id="ss">00</span></div><div class="tbar"><i id="tbarf"></i></div></div>
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Cari menu…" autocomplete="off" aria-label="Cari menu">
@@ -229,6 +259,27 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
     </div>
   </section>
 
+  <section class="sec">
+    <div class="sec-h"><h2>Prompt Generator</h2></div>
+    <div class="grid">
+      <button class="tile" data-title="Prompt Script" data-url="https://marketingexata.github.io/srigen/">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h4"/></svg></span>
+        <span class="tx"><b>Prompt Script</b><span>Susun prompt script konten</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="Prompt Gambar" data-url="https://marketingexata.github.io/promptgen/">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span>
+        <span class="tx"><b>Prompt Gambar</b><span>Susun prompt gambar AI</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="tile" data-title="Prompt Video" data-url="https://marketingexata.github.io/promptvideo/">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3z"/></svg></span>
+        <span class="tx"><b>Prompt Video</b><span>Susun prompt video AI</span></span>
+        <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
   <div class="empty" id="empty">Tidak ada menu yang cocok. Coba kata kunci lain.</div>
   <footer>© Exata Indonesia · Exata Space</footer>
 </main>
@@ -268,12 +319,17 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
   /* sapaan, jam, tanggal */
   function tick(){
     var d=new Date(),h=d.getHours();
-    $('clock').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    var p=function(n){return String(n).padStart(2,'0')},sc=d.getSeconds();
+    $('hh').textContent=p(h);$('mm').textContent=p(d.getMinutes());
+    var se=$('ss');if(se.textContent!==p(sc)){se.textContent=p(sc);se.classList.remove('pop');void se.offsetWidth;se.classList.add('pop')}
+    var tf=$('tbarf');
+    if(sc===0){tf.style.transition='none';tf.style.width='0%';void tf.offsetWidth;tf.style.transition=''}
+    tf.style.width=((sc+1)/60*100)+'%';
     $('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     var g=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';
     $('greet').textContent=g+', selamat datang di Exata Space';
   }
-  tick();setInterval(tick,15000);
+  tick();(function loop(){setTimeout(function(){tick();loop()},1000-Date.now()%1000+5)})();
 
   /* pencarian menu */
   var tiles=[].slice.call(document.querySelectorAll('.tile')),secs=[].slice.call(document.querySelectorAll('.sec'));
@@ -282,7 +338,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
     tiles.forEach(function(t){var ok=!v||t.textContent.toLowerCase().indexOf(v)>-1;t.style.display=ok?'':'none';if(ok)n++});
     secs.forEach(function(s){var any=[].some.call(s.querySelectorAll('.tile'),function(t){return t.style.display!=='none'});s.style.display=any?'':'none'});
     $('empty').style.display=n?'none':'block';
-    $('count').textContent=n+' menu tersedia';
+    if($('count'))$('count').textContent=n+' menu tersedia';
   });
 
   /* ripple + buka popup */
@@ -366,6 +422,18 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
   if(ios&&!sessionStorage.getItem('iosTip')){
     setTimeout(function(){document.getElementById('iosTip').classList.add('show')},2500);
     document.getElementById('iosX').onclick=function(){document.getElementById('iosTip').classList.remove('show');try{sessionStorage.setItem('iosTip','1')}catch(e){}};
+  }
+})();
+</script>
+<script>
+(function(){ // bintang berkelip di latar hero
+  var fx=document.querySelector('.hero .fx');if(!fx)return;
+  for(var i=0;i<22;i++){
+    var d=document.createElement('i');d.className='st';
+    d.style.left=(Math.random()*96+2)+'%';d.style.top=(Math.random()*92+4)+'%';
+    d.style.animationDelay=(Math.random()*5).toFixed(2)+'s';d.style.animationDuration=(3+Math.random()*4).toFixed(2)+'s';
+    var z=(2+Math.random()*2).toFixed(1)+'px';d.style.width=d.style.height=z;
+    fx.appendChild(d);
   }
 })();
 </script>
