@@ -223,6 +223,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
   </section>
 
   <section class="sec">
+<div class="sec-h"><h2>Rencana Konten &amp; Insight</h2></div>
+<div class="grid"><button class="tile" data-view="plan" data-title="Rencana Konten"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Rencana</b><span>Planner Exata AI, MT, SN</span></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="tile" data-view="insight" data-title="Insight Konten"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-5M13 16V7M18 16V4"/></svg></span><span class="tx"><b>Insight</b><span>Grafik &amp; laporan performa</span></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+
+  <section class="sec">
     <div class="sec-h"><h2>Tools Exata</h2></div>
     <div class="grid">
       <button class="tile" data-title="Olah Data" data-url="https://marketingexata.github.io/olahdata/">
@@ -255,6 +260,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
         <span class="tx"><b>Surat Ichijikin</b><span>Buat surat penerbitan ulang ichijikin</span></span>
         <svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
+      <button class="tile" data-title="Pencairan" data-url="https://marketingexata.github.io/listnama/"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tx"><b>Pencairan</b><span>Buat gambar posting pencairan</span></span><svg class="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
@@ -326,6 +332,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
     </div>
     <div class="body">
       <div class="load" id="load"><div><div class="spin"></div>Memuat halaman…<br><small>Jika tidak tampil, klik ikon “buka di tab baru”.</small></div></div>
+      <div class="rp" id="rp"><div class="rp-w" id="rpW"></div></div>
       <iframe id="fr" title="Konten menu" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
     </div>
     <div class="rz" id="rz" title="Tarik untuk mengubah ukuran"></div>
@@ -378,7 +385,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
       var r=t.getBoundingClientRect(),s=document.createElement('span'),sz=Math.max(r.width,r.height);
       s.className='ripple';s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-r.left-sz/2)+'px;top:'+(e.clientY-r.top-sz/2)+'px';
       t.appendChild(s);setTimeout(function(){s.remove()},600);
-      openWin(t.dataset.title,t.dataset.url);
+      openWin(t.dataset.title,t.dataset.url||'');
     });
   });
 
@@ -389,7 +396,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
   }
   function openWin(title,url){
     cur=url;$('wt').textContent=title;$('wu').textContent=url.replace(/^https?:\/\//,'');
-    load.classList.remove('off');fr.src=url;place();
+    load.classList.toggle('off',!url);fr.src=url||'about:blank';$('rp').classList.toggle('on',!url);$('bNew').style.display=url?'':'none';place();
     ov.classList.add('show');ov.setAttribute('aria-hidden','false');document.body.classList.add('lock');
     requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in')})});
     setTimeout(function(){$('bX').focus()},50);
@@ -466,6 +473,103 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:24px
     var z=(2+Math.random()*2).toFixed(1)+'px';d.style.width=d.style.height=z;
     fx.appendChild(d);
   }
+})();
+</script>
+
+<style>
+.rp{position:absolute;inset:0;z-index:2;background:var(--bg);overflow:auto;display:none}.rp.on{display:block}
+.rp-w{max-width:1120px;margin:auto;padding:16px;display:grid;gap:14px}
+.rp-f{display:flex;flex-wrap:wrap;gap:8px}
+.rp input,.rp select,.rp-b{font:inherit;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.rp-b.o{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.rp-c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto}.rp-c h3{font-size:15px;margin-bottom:10px}
+.rp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.rp-k b{display:block;font-size:24px}
+.rp-r{display:grid;grid-template-columns:minmax(90px,32%) 1fr 80px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.rp-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-r i{display:block;height:18px;border-radius:6px;background:var(--orange)}.rp-r em{font-style:normal;font-weight:700;text-align:right}
+.rp table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}.rp th,.rp td{padding:9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.rp-up{color:#15803d}.rp-dn{color:#b91c1c}.rp-k small{display:block;font-size:12px;font-weight:700}
+</style>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzOU1DsuQIx6FNp-6iVLcOtgO0xtc1Kf3u77WKbAYMjrS2KPRMi-W-Wu8IZulXMNSeisQ/exec',DIV=['Exata AI','Exata MT','Exata SN'],COL={'Exata AI':'#739f89','Exata MT':'#8e9c63','Exata SN':'#9293ba'};
+var MET={views:'Tayangan',reach:'Jangkauan',inter:'Interaksi',likes:'Likes',comments:'Komentar',shares:'Dibagikan',saves:'Disimpan',followers:'Pengikut baru'};
+var ST={Draft:'Draf',Review:'Perlu review',Terjadwal:'Terjadwal',Terbit:'Sudah tayang'};
+var now=new Date(),f={m:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),d:'',p:'',k:'views'},view='plan',data=null;
+var $=function(i){return document.getElementById(i)};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function num(n){return n==null?'—':Number(n).toLocaleString('id-ID')}
+function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw Error(j.error||'Permintaan gagal');return j})}
+function msg(t){$('rpW').innerHTML='<div class="rp-c">'+esc(t)+'</div>'}
+function load(){data=null;msg('Tunggu sebentar…');
+ api({action:'publicView'}).then(function(j){data=j;draw()}).catch(function(x){msg(/^Sesi/.test(x.message)?'kode.gs versi baru belum di-deploy.':'Gagal: '+x.message+' Tutup lalu buka lagi.')})}
+function prevM(){if(!f.m)return'';var a=f.m.split('-'),d=new Date(+a[0],a[1]-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function at(m,fn){var keep=f.m;f.m=m;var r=fn();f.m=keep;return r}
+function diff(n,o){if(!f.m)return'';var d=n-o,t=o?Math.abs(d/o*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%':(n?'baru':'0%');return'<small class="'+(d>0?'rp-up':d<0?'rp-dn':'')+'">'+(d>0?'▲ ':d<0?'▼ ':'')+t+' · bulan lalu '+num(o)+'</small>'}
+function plans(){return data.contents.filter(function(c){return DIV.indexOf(c.division)>-1&&(!f.d||c.division===f.d)&&(!f.p||c.platform===f.p)&&(!f.m||String(c.date).indexOf(f.m)===0)}).sort(function(a,b){return(a.date+a.time).localeCompare(b.date+b.time)})}
+function reports(){var last={};data.insights.forEach(function(i){var p=last[i.contentId];if(!p||i.date>p.date)last[i.contentId]=i});
+ return plans().filter(function(c){return last[c.id]}).map(function(c){var i=last[c.id],r={c:c,date:i.date};Object.keys(MET).forEach(function(k){r[k]=i[k]===''||i[k]==null?null:Number(i[k])});
+  var a=(c.platform==='Instagram'&&/^story$/i.test(c.format)?['likes','replies','shares']:c.platform==='TikTok'&&/^live$/i.test(c.format)?['likes','comments','shares']:['likes','comments','shares','saves']).filter(function(k){return i[k]!==''&&i[k]!=null});
+  r.inter=a.length?a.reduce(function(s,k){return s+Number(i[k])},0):null;return r})}
+function sum(a,k){return a.reduce(function(s,r){return s+(r[k]||0)},0)}
+function bars(list){var max=Math.max.apply(null,[1].concat(list.map(function(x){return x[1]})));return list.map(function(x){return'<div class="rp-r"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><div><i style="width:'+x[1]/max*100+'%;background:'+x[2]+'"></i></div><em>'+num(x[1])+'</em></div>'}).join('')}
+function table(h,rows){return rows.length?'<div class="rp-c"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>'+rows.join('')+'</table></div>':'<div class="rp-c">Belum ada data untuk filter ini.</div>'}
+function sel(id,all,o,v){return'<select data-f="'+id+'">'+(all?'<option value="">'+all+'</option>':'')+Object.keys(o).map(function(k){return'<option value="'+k+'"'+(k===v?' selected':'')+'>'+o[k]+'</option>'}).join('')+'</select>'}
+function title(c){return /^https?:\/\//i.test(c.url)?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a>':esc(c.title)}
+function draw(){var divs={};DIV.forEach(function(d){divs[d]=d});
+ var h='<div class="rp-f"><input type="month" data-f="m" value="'+f.m+'" aria-label="Bulan">'+sel('d','Semua divisi',divs,f.d)+sel('p','Semua platform',{Instagram:'Instagram',TikTok:'TikTok'},f.p)+(view==='insight'?sel('k','',MET,f.k):'')+'<button class="rp-b" id="rpAll">Semua bulan</button><button class="rp-b" id="rpSync">Muat ulang</button><button class="rp-b o" id="rpXl">Unduh Excel</button></div>';
+ var shown=f.d?[f.d]:DIV,pm=prevM();
+ function of(a,d){return a.filter(function(x){return(x.c||x).division===d})}
+ if(view==='plan'){var p=plans(),pp=pm?at(pm,plans):[];
+  h+='<div class="rp-k">'+shown.map(function(d){return'<div class="rp-c">'+d+'<b>'+of(p,d).length+'</b>konten'+diff(of(p,d).length,of(pp,d).length)+'</div>'}).join('')+'</div>';
+  h+=table(['Jadwal','Divisi','Judul','Platform / format','PIC','Status'],p.map(function(c){return'<tr><td>'+esc(c.date)+'<br>'+esc(c.time)+'</td><td>'+esc(c.division)+'</td><td>'+title(c)+'</td><td>'+esc(c.platform+' · '+c.format)+'</td><td>'+esc(c.owner)+'</td><td>'+esc(ST[c.status]||c.status)+'</td></tr>'}))
+ }else{var r=reports(),k=f.k,pr=pm?at(pm,reports):[];
+  h+='<div class="rp-k">'+['views','reach','inter','followers'].map(function(x){return'<div class="rp-c">'+MET[x]+'<b>'+num(sum(r,x))+'</b>'+diff(sum(r,x),sum(pr,x))+'</div>'}).join('')+'</div>';
+  h+='<div class="rp-c"><h3>'+MET[k]+' per divisi</h3>'+bars([].concat.apply([],shown.map(function(d){var n=[[d+(pm?' · bulan ini':''),sum(of(r,d),k),COL[d]]];if(pm)n.push([d+' · bulan lalu',sum(of(pr,d),k),'#c3c7ce']);return n})))+'</div>';
+  if(r.length)h+='<div class="rp-c"><h3>10 konten teratas · '+MET[k]+'</h3>'+bars(r.slice().sort(function(a,b){return(b[k]||0)-(a[k]||0)}).slice(0,10).map(function(x){return[x.c.title,x[k]||0,COL[x.c.division]]}))+'</div>';
+  h+=table(['Judul','Divisi','Data per','Tayangan','Jangkauan','Interaksi'],r.map(function(x){return'<tr><td>'+title(x.c)+'</td><td>'+esc(x.c.division)+'</td><td>'+esc(x.date)+'</td><td>'+num(x.views)+'</td><td>'+num(x.reach)+'</td><td>'+num(x.inter)+'</td></tr>'}))}
+ $('rpW').innerHTML=h;
+ $('rpAll').onclick=function(){f.m='';draw()};$('rpXl').onclick=excel;$('rpSync').onclick=load}
+function excel(){if(!window.XLSX){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=excel;s.onerror=function(){s.remove();alert('Gagal memuat modul Excel. Cek internet.')};document.head.appendChild(s);return}
+ var plan=view==='plan',rows=plan?plans():reports();if(!rows.length)return alert('Tidak ada data untuk diunduh.');
+ var head=plan?['Tanggal','Jam','Divisi','Judul','Platform','Format','Status','PIC','Caption','Link','Referensi']:['Tanggal posting','Divisi','Judul','Platform','Format','Data per'].concat(Object.values(MET));
+ var wb=XLSX.utils.book_new();
+ (f.d?[f.d]:DIV).forEach(function(d){var body=rows.filter(function(x){return(plan?x:x.c).division===d}).map(function(x){var c=plan?x:x.c;return plan?[c.date,c.time,c.division,c.title,c.platform,c.format,ST[c.status]||c.status,c.owner,c.caption,c.url,c.referenceUrl]:[c.date,c.division,c.title,c.platform,c.format,x.date].concat(Object.keys(MET).map(function(k){return x[k]}))});
+  var ws=XLSX.utils.aoa_to_sheet([head].concat(body));ws['!cols']=head.map(function(n){return{wch:n==='Judul'||n==='Caption'?40:16}});XLSX.utils.book_append_sheet(wb,ws,d)});
+ if(f.m){var pm=prevM(),old=at(pm,plan?plans:reports),keys=plan?['konten']:['views','reach','inter','followers'],cmp=[['Divisi','Metrik',f.m,pm,'Selisih']];
+  (f.d?[f.d]:DIV).forEach(function(d){keys.forEach(function(k){var v=function(a){a=a.filter(function(x){return(plan?x:x.c).division===d});return plan?a.length:sum(a,k)};cmp.push([d,MET[k]||'Jumlah konten',v(rows),v(old),v(rows)-v(old)])})});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(cmp),'Perbandingan')}
+ XLSX.writeFile(wb,(plan?'Rencana':'Insight')+'_Exata_'+(f.m||'semua-bulan')+'.xlsx')}
+document.querySelectorAll('.tile[data-view]').forEach(function(t){t.addEventListener('click',function(){view=t.dataset.view;$('rp').scrollTop=0;load()})});
+$('rpW').addEventListener('change',function(e){var k=e.target.dataset.f;if(k){f[k]=e.target.value;draw()}});
+})();
+</script>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cats .tile{box-shadow:var(--shadow);min-height:100px}
+.sec,.sec:nth-of-type(n){display:none;animation:none}
+.sec.on{display:block!important;position:fixed;inset:0;margin:auto;z-index:91;width:min(760px,calc(100% - 24px));height:fit-content;max-height:85vh;max-height:85dvh;overflow:auto;animation:pop .3s}
+.mn{position:fixed;inset:0;z-index:90;background:rgba(14,12,10,.6);backdrop-filter:blur(4px);display:none}.mn.on{display:block}
+body:has(.mn.on){overflow:hidden}
+.mx{margin-left:auto;width:36px;height:36px;flex:none;border-radius:10px;background:#f1f2f4;font-size:20px}
+@media(max-width:560px){.cats{gap:10px}.cats .tile{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.cats .arr{display:none}}
+</style>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll('.sec')),box=document.createElement('div'),bd=document.createElement('div'),q=document.getElementById('q'),open=null,btns;
+box.className='cats';bd.className='mn';secs[0].parentNode.insertBefore(box,secs[0]);document.body.appendChild(bd);
+function close(){if(!open)return;open.classList.remove('on');bd.classList.remove('on');open=null}
+btns=secs.map(function(sec){
+ var h=sec.querySelector('h2'),n=sec.querySelectorAll('.tile').length,b=document.createElement('button'),x=document.createElement('button');
+ b.type='button';b.className='tile';
+ b.innerHTML='<span class="ico">'+sec.querySelector('.tile .ico').innerHTML+'</span><span class="tx"><b>'+h.innerHTML+'</b><span>'+n+' menu</span></span>'+sec.querySelector('.arr').outerHTML;
+ x.type='button';x.className='mx';x.textContent='×';x.setAttribute('aria-label','Tutup');x.onclick=close;
+ h.parentNode.appendChild(x);sec.setAttribute('role','dialog');sec.setAttribute('aria-label',h.textContent);
+ b.onclick=function(){open=sec;sec.classList.add('on');bd.classList.add('on');x.focus()};
+ box.appendChild(b);return b});
+bd.onclick=close;
+q.addEventListener('input',function(){secs.forEach(function(s,i){btns[i].style.display=s.style.display==='none'?'none':''})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('ov').classList.contains('show'))close()});
 })();
 </script>
 </body>
